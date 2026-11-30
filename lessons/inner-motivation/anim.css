@@ -1,0 +1,67 @@
+/* inner-motivation v3: click-advance builds and entrance animations */
+:root{--ease-out:cubic-bezier(.2,.75,.25,1)}
+/* hidden steps (only when fragments.js is running) */
+.frag-on [data-step]{opacity:0;visibility:hidden;transform:translateY(18px);transition:opacity .45s ease,transform .6s var(--ease-out),visibility 0s linear .6s}
+.frag-on [data-step].shown{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .6s var(--ease-out),visibility 0s}
+/* cards: rise and settle */
+.frag-on .visual section[data-step]{transform:translateY(22px) scale(.95)}
+.frag-on .visual section[data-step].shown{transform:none}
+/* questions slide in from the reading side */
+.frag-on .discussion h2[data-step]{transform:translateX(28px)}
+.frag-on .discussion h2[data-step].shown{transform:none}
+.frag-on .discussion[data-step]{transform:none}
+/* quote: gentle zoom */
+.frag-on .quote[data-step]{transform:scale(.92)}
+.frag-on .quote[data-step].shown{transform:none}
+/* flow: arrows draw in, numbers pop */
+.frag-on .visual.sflow li.sflow-arrow[data-step]{transform:none}
+.visual.sflow li.sflow-arrow path{stroke-dasharray:44;stroke-dashoffset:0}
+.frag-on .visual.sflow li.sflow-arrow path{stroke-dashoffset:44;transition:stroke-dashoffset .55s ease .05s}
+.frag-on .visual.sflow li.sflow-arrow.shown path{stroke-dashoffset:0}
+.frag-on .visual.sflow li.shown .sflow-num{animation:im-pop .55s var(--ease-out) both}
+.frag-on .visual .needs-core[data-step]{transform:translateX(-50%) scale(.6)}
+.frag-on .visual .needs-core[data-step].shown{transform:translateX(-50%) scale(1);animation:im-glow 1.4s ease .3s 1}
+/* needs: connecting line draws when the core appears */
+.frag-on .visual.needs::before{transform:scaleX(0);transition:transform .8s var(--ease-out)}
+.frag-on .visual.needs:has(.needs-core.shown)::before{transform:scaleX(1)}
+/* before/after pair: the "instead" card dims once "better" arrives */
+.frag-on .pair:has(.better.shown) .instead.shown{opacity:.55}
+.pair .instead p{text-decoration-color:#9aa09c}
+.frag-on .pair:has(.better.shown) .instead p{text-decoration:line-through;text-decoration-thickness:1.5px}
+/* break band */
+.frag-on .break-band[data-step]{transform:scale(.97)}
+.frag-on .break-band[data-step].shown{transform:none}
+/* entrance when a slide becomes active */
+.slide.active header h1{animation:im-up .6s var(--ease-out) both}
+.slide.active header .subtitle{animation:im-up .6s var(--ease-out) .12s both}
+.slide.active .content-grid .body-line{animation:im-up .6s var(--ease-out) both}
+.slide.active .content-grid .body-line:nth-child(1){animation-delay:.1s}
+.slide.active .content-grid .body-line:nth-child(2){animation-delay:.2s}
+.slide.active .content-grid .body-line:nth-child(3){animation-delay:.3s}
+.slide.active .content-grid .body-line:nth-child(4){animation-delay:.4s}
+.slide.active .content-grid .body-line:nth-child(n+5){animation-delay:.5s}
+.slide.active .slide-figure img{animation:im-zoom 1.1s var(--ease-out) .15s both}
+.slide.active .video-block{animation:im-up .7s var(--ease-out) .25s both}
+.slide.active .count{display:inline-block;min-width:2.2ch;font-weight:700;color:#c4613c}
+@keyframes im-up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes im-zoom{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+@keyframes im-pop{0%{transform:scale(.4)}70%{transform:scale(1.18)}100%{transform:scale(1)}}
+@keyframes im-glow{0%{box-shadow:0 0 0 0 #e07a5299}100%{box-shadow:0 0 0 18px #e07a5200}}
+/* step dots in the nav */
+#frag-dots{display:inline-flex;gap:4px;align-items:center;min-width:0}
+#frag-dots i{width:7px;height:7px;border-radius:50%;background:#d4dfd8;display:block}
+#frag-dots i.on{background:#e07a52}
+#frag-dots:empty{display:none}
+/* lecturer summary block */
+#notes .lecturer-summary{background:#fcf3ee;border-right:5px solid #e07a52;padding:12px 14px;margin:0 0 16px;border-radius:6px}
+#notes .lecturer-summary h3{margin:0 0 6px;font-size:18px}
+#notes .lecturer-summary p{margin:0;font-size:18px;line-height:1.7}
+.slide{cursor:default}
+@media (prefers-reduced-motion:reduce){
+  .frag-on [data-step],.frag-on [data-step].shown{transition:none!important;transform:none!important}
+  .slide.active *,.frag-on .visual.sflow li.sflow-arrow path{animation:none!important;transition:none!important}
+  .frag-on .visual.needs::before{transition:none}
+  .frag-on .visual .needs-core[data-step]{transform:translateX(-50%)!important}
+}
+@media print{.frag-on [data-step]{opacity:1!important;visibility:visible!important;transform:none!important}#frag-dots{display:none}}
+@media (min-width:1001px){nav{gap:5px}nav button,nav a{padding:7px 10px;font-size:14.5px}#frag-dots{gap:3px}#frag-dots i{width:6px;height:6px}}

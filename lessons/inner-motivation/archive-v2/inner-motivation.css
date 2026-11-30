@@ -1,0 +1,67 @@
+/* inner-motivation: lesson-specific visuals (on top of lesson.css) */
+.age-line{display:flex;gap:12px;align-items:baseline;margin:0 0 10px}
+.age-line .tag{flex:none;min-width:7.2em;text-align:center;background:#edf4ef;border-right:5px solid #bbd3c5;border-radius:6px;padding:2px 10px;font-size:calc(17px * var(--text-scale));font-weight:700;color:#3f594d}
+.quote{font-size:calc(26px * var(--text-scale));font-weight:700;margin:6px 0 12px;line-height:1.5}
+.flow-note.after{font-size:calc(20px * var(--text-scale));line-height:1.55;margin:4px 0 6px;color:#3f594d;background:#f8fbf9;border-right:5px solid #eac1ad;padding:10px 16px}
+.visual.sflow li.sflow-now{border-color:#e07a52;background:#fcf3ee;box-shadow:0 0 0 3px #eac1ad}
+.visual.tools section{background:#f8fbf9}
+.roles3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.roles3 section:last-child{border-top-color:#e07a52;background:#fcf3ee}
+.reader-hint{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:6px 0 4px;font-size:calc(19px * var(--text-scale));line-height:1.5;color:#3f594d}
+.open-reader{border:0;background:#eac1ad;color:#29332e;border-radius:22px;padding:9px 18px;font-weight:700;font-size:calc(19px * var(--text-scale))}
+.open-reader:hover{background:#e3b39a}
+/* three needs diagram */
+.visual.needs{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch;margin:14px 0 6px;padding:0 0 46px}
+.visual.needs .need{border-radius:999px 999px 26px 26px;padding:22px 18px 18px;text-align:center;border:3px solid #bbd3c5;background:#f8fbf9}
+.visual.needs .need-1{border-color:#eac1ad;background:#fcf3ee}
+.visual.needs .need-2{border-color:#9fbfd0;background:#f1f6f9}
+.visual.needs h2{margin:0 0 4px;font-size:calc(24px * var(--text-scale))}
+.visual.needs .need-say{font-weight:700;color:#3f594d;margin:0 0 4px}
+.visual.needs p{margin:0}
+.visual.needs .needs-core{position:absolute;bottom:0;left:50%;transform:translateX(-50%);margin:0;background:#e07a52;color:#fff;border-radius:999px;padding:6px 22px;font-weight:700;font-size:calc(19px * var(--text-scale));white-space:nowrap}
+.visual.needs::before{content:'';position:absolute;bottom:18px;left:16%;right:16%;height:3px;background:#eac1ad;z-index:0}
+.visual.needs .needs-core{z-index:1}
+.kind-age .body-copy{max-width:1050px}
+.has-figure.kind-age .slide-figure img{max-height:300px}
+@media (max-width:760px){
+  .visual.needs{grid-template-columns:1fr;padding-bottom:50px}
+  .visual.needs .need{border-radius:26px}
+  .visual.needs::before{display:none}
+  .roles3{grid-template-columns:1fr}
+  .age-line{flex-direction:column;gap:4px}
+  .age-line .tag{min-width:0}
+  .quote{font-size:calc(22px * var(--text-scale))}
+}
+@media print{.open-reader{display:none}}
+/* video slides: text on one side, player on the other */
+.video-slide .content-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:start}
+.video-slide .video-block{margin:0;max-width:none}
+.video-slide .video-embed{max-width:none;margin-top:10px}
+.video-slide .video-block{display:flex;flex-direction:column}
+.video-slide .video-embed{order:-1;margin:0 0 10px}
+.has-figure .body-copy .activity,.video-slide .body-copy .activity{margin-top:12px}
+@media (max-width:900px){.video-slide .content-grid{grid-template-columns:minmax(0,1fr)}}
+/* v2: task lines for the assistants, examples, before/after pairs, nav timer */
+.task{margin:10px 0 4px;padding:10px 40px 10px 16px;background:#fcf3ee;border-right:6px solid #eac1ad;font-size:calc(20px * var(--text-scale));line-height:1.55}
+.task li{margin:2px 0}
+.task-one{padding:10px 16px}
+.visual .ex,.visual.needs .ex{margin-top:8px;padding-top:8px;border-top:1px dashed #c6d7cd;font-size:calc(17.5px * var(--text-scale));color:#3f594d;font-style:normal}
+.visual.needs .ex span{font-weight:700}
+.sflow-sub{display:block;font-size:calc(15.5px * var(--text-scale));color:#516d60;font-weight:400;margin-top:3px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:12px 0 4px}
+.pair section{padding:10px 16px;border-radius:10px}
+.pair h2{margin:0 0 4px;font-size:calc(18px * var(--text-scale))}
+.pair p{margin:0;font-size:calc(19px * var(--text-scale))}
+.pair .instead{background:#f4f4f2;border-right:5px solid #c9c9c4;color:#5c6360}
+.pair .better{background:#f0f5f2;border-right:5px solid #7fa893}
+nav #nav-timer{display:inline-flex;gap:6px;align-items:center;background:#fff;border:1px solid #b78a74}
+nav #nav-timer[aria-pressed=true]{background:#bbd3c5}
+nav #nav-timer .clock{font-variant-numeric:tabular-nums;direction:ltr;font-weight:700}
+.kind-age .content-grid{align-items:start}
+.layout-text.has-figure.kind-age .slide-figure img{max-height:260px}
+@media (max-width:760px){.pair{grid-template-columns:1fr}}
+/* v2: keep the nav on one line at 1280px */
+@media (min-width:1001px){nav{gap:6px;padding:9px 10px}nav button,nav a{padding:8px 12px;font-size:15px}.text-controls button{padding:6px 10px}}
+.video-slide .video-embed{max-width:520px}
+#slide-5 .slide-figure img{max-height:200px}
+#slide-5 .content-grid{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="משעמם לי! למה ילדים צריכים להשתעמם">
+  <rect width="800" height="500" fill="#f3f7f4"/>
+  <rect width="800" height="16" fill="#bbd3c5"/>
+  <g transform="translate(60,110)">
+    <circle cx="150" cy="150" r="128" fill="none" stroke="#bbd3c5" stroke-width="6" stroke-dasharray="14 12"/>
+    <path d="M150 150V60M150 150l58 34" stroke="#29332e" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="150" cy="150" r="10" fill="#29332e"/>
+    <circle cx="262" cy="40" r="46" fill="#fcf3ee" stroke="#e07a52" stroke-width="6"/>
+    <text x="262" y="58" font-size="50" text-anchor="middle">💡</text>
+    <g font-size="38" text-anchor="middle"><text x="40" y="40">📦</text><text x="20" y="270">🪁</text><text x="280" y="290">🎨</text></g>
+  </g>
+  <text x="740" y="170" direction="rtl" text-anchor="start" fill="#29332e" font-family="Arial, sans-serif" font-size="68" font-weight="700">״משעמם לי!״</text>
+  <text x="740" y="234" direction="rtl" text-anchor="start" fill="#526d61" font-family="Arial, sans-serif" font-size="32">למה ילדים צריכים להשתעמם</text>
+  <text x="740" y="282" direction="rtl" text-anchor="start" fill="#526d61" font-family="Arial, sans-serif" font-size="26">דמיון, ויסות עצמי, יוזמה, ומה הסייעת עושה</text>
+</svg>

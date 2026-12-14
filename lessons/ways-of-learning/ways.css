@@ -169,3 +169,9 @@ nav #glossary-open{background:#e7eff5}
 .kind-case .role-labels section{padding:8px 10px}.kind-case .role-labels p{font-size:calc(17px*var(--text-scale));line-height:1.4}
 .kind-case .content-grid .body-copy p{margin-bottom:6px}
 .kind-case .break-band{padding:14px;margin-top:10px}}
+/* clear "what's the link" box */
+.link-box{margin:10px 0 4px;background:#eef4f8;border-right:6px solid #4d6f86;border-radius:10px;padding:10px 18px}
+.link-box h2{margin:0 0 4px;font-size:calc(21px*var(--text-scale));color:#244c66}
+.link-box p{margin:0 0 4px;font-size:calc(19px*var(--text-scale));line-height:1.5}
+.link-box .link-key{font-weight:700;color:#29332e}
+.kind-bike .stat{font-size:calc(19px*var(--text-scale))}

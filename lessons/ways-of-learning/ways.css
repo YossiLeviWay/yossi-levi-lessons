@@ -153,3 +153,19 @@ nav #glossary-open{background:#e7eff5}
 @media (max-width:760px){.content-grid.two{grid-template-columns:minmax(0,1fr)}.visual.flips{grid-template-columns:1fr}.zpd-labels{grid-template-columns:1fr}.spec-list{grid-template-columns:repeat(2,minmax(0,1fr))}.visual.ways4{grid-template-columns:1fr 1fr}}
 @media (prefers-reduced-motion:reduce){.orbit span,.orbit::after{animation:none!important}.orbit span{transform:rotate(var(--a)) translateX(95px) rotate(calc(-1*var(--a)))}.flip-front,.flip-back,.glasses .water-b,.glasses .water-c,.scaffold .poles path{transition:none!important}}
 @media print{.vote,.extra-video{display:none}.flip-back{position:static;transform:none}.flip-front{position:static}.flip{min-height:0}}
+/* group task card */
+.task-card{margin:10px 0 6px;background:#fff;border:2px solid #e0a98d;border-radius:16px;box-shadow:0 6px 18px #29332e14;padding:12px 18px 10px;max-width:900px}
+.tc-head{display:flex;align-items:center;gap:10px;font-size:calc(16px*var(--text-scale));color:#8a4a30;border-bottom:1.5px dashed #eac1ad;padding-bottom:6px;margin-bottom:6px}
+.tc-ico{font-size:1.4em}.tc-time{margin-inline-start:auto;font-variant-numeric:tabular-nums;background:#fcf3ee;border-radius:12px;padding:2px 10px}
+.task-card h2{margin:0 0 4px;font-size:calc(21px*var(--text-scale))}
+.task-card ol{margin:0;padding-right:24px;font-size:calc(19px*var(--text-scale));line-height:1.5}
+.frag-on .task-card[data-step]{transform:translateY(18px) rotate(-1deg)}
+.frag-on .task-card[data-step].shown{transform:none}
+@media (min-width:1001px){
+.kind-case .slide-body{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0 18px;align-items:start}
+.kind-case .slide-body>*{grid-column:1/-1}
+.kind-case .slide-body>.task-card{grid-column:1;margin-top:4px}
+.kind-case .slide-body>.role-labels{grid-column:2;grid-row:2;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.kind-case .role-labels section{padding:8px 10px}.kind-case .role-labels p{font-size:calc(17px*var(--text-scale));line-height:1.4}
+.kind-case .content-grid .body-copy p{margin-bottom:6px}
+.kind-case .break-band{padding:14px;margin-top:10px}}

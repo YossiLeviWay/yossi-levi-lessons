@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="איך לומדים? ארבע דרכים: לראות, לעשות, ביחד, מתוצאות">
+  <rect width="800" height="500" fill="#f3f7f4"/>
+  <rect width="800" height="16" fill="#bbd3c5"/>
+  <g transform="translate(10,60) scale(0.82)">
+  <circle cx="230" cy="300" r="150" fill="none" stroke="#bbd3c5" stroke-width="6" stroke-dasharray="14 12"/>
+  <circle cx="230" cy="300" r="62" fill="#fcf3ee" stroke="#e07a52" stroke-width="6"/>
+  <text x="230" y="322" font-size="58" text-anchor="middle">💡</text>
+  <g font-size="46" text-anchor="middle">
+    <circle cx="230" cy="150" r="42" fill="#fff" stroke="#eac1ad" stroke-width="5"/><text x="230" y="167">👀</text>
+    <circle cx="380" cy="300" r="42" fill="#fff" stroke="#eac1ad" stroke-width="5"/><text x="380" y="317">✋</text>
+    <circle cx="230" cy="450" r="42" fill="#fff" stroke="#eac1ad" stroke-width="5"/><text x="230" y="467">🤝</text>
+    <circle cx="80" cy="300" r="42" fill="#fff" stroke="#eac1ad" stroke-width="5"/><text x="80" y="317">🔁</text>
+  </g>
+  </g>
+  <text x="740" y="150" direction="rtl" text-anchor="start" fill="#29332e" font-family="Arial, sans-serif" font-size="68" font-weight="700">איך לומדים?</text>
+  <text x="740" y="214" direction="rtl" text-anchor="start" fill="#526d61" font-family="Arial, sans-serif" font-size="32">דרכי למידה ודרכי הוראה</text>
+  <text x="740" y="262" direction="rtl" text-anchor="start" fill="#526d61" font-family="Arial, sans-serif" font-size="26">מצפייה, מעשייה, ביחד, עד לפרויקט</text>
+</svg>

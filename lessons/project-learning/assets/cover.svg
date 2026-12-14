@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="למידה מבוססת פרויקטים: גן קטן, ילדים ובועת שאלה">
+  <rect width="800" height="500" fill="#f3f7f4"/>
+  <rect width="800" height="16" fill="#bbd3c5"/>
+  <rect x="0" y="420" width="800" height="80" fill="#e6dcc8"/>
+  <rect x="300" y="250" width="250" height="170" fill="#eac1ad" stroke="#b78a74" stroke-width="4"/>
+  <path d="M285 254L425 160L565 254Z" fill="#c9805f"/>
+  <g fill="#fff" stroke="#b78a74" stroke-width="3"><rect x="330" y="290" width="50" height="44"/><rect x="470" y="290" width="50" height="44"/></g>
+  <rect x="402" y="336" width="46" height="84" fill="#7fa893"/>
+  <g fill="#7d8a80"><rect x="70" y="340" width="150" height="48" rx="12"/><rect x="108" y="312" width="66" height="34" rx="8"/><rect x="170" y="322" width="76" height="11"/></g>
+  <g fill="#4d5a52"><circle cx="92" cy="392" r="12"/><circle cx="128" cy="392" r="12"/><circle cx="164" cy="392" r="12"/><circle cx="200" cy="392" r="12"/></g>
+  <g fill="#4d6f86"><circle cx="630" cy="352" r="15"/><rect x="618" y="368" width="24" height="50" rx="10"/><circle cx="680" cy="366" r="12"/><rect x="670" y="380" width="20" height="38" rx="8"/></g>
+  <g transform="translate(640,180)"><path d="M0 0h110a22 22 0 0 1 22 22v60a22 22 0 0 1-22 22H40l-26 26 6-26H0a22 22 0 0 1-22-22V22A22 22 0 0 1 0 0Z" fill="#fff" stroke="#e07a52" stroke-width="5"/><text x="55" y="76" font-size="64" font-family="Arial" font-weight="700" fill="#e07a52" text-anchor="middle">?</text></g>
+</svg>

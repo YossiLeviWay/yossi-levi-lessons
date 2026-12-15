@@ -61,15 +61,47 @@
     paint(i, false);
     runCounters(slides[i]);
     injectSummary();
+    autoBuild(i);
+  }
+
+  // Auto-build: the slide reveals its own steps, one after another, so a single press moves on.
+  let buildTimer = null, playTimer = null;
+  const stepMs = s => Number(s.dataset.stepMs || 1700);
+  function autoBuild(i) {
+    clearTimeout(buildTimer); clearTimeout(playTimer);
+    const s = slides[i];
+    const tick = () => {
+      if (cur !== i) return;
+      if (state[i] < stepsOf(s)) { state[i] += 1; paint(i, true); buildTimer = setTimeout(tick, stepMs(s)); }
+      else schedulePlay(i);
+    };
+    buildTimer = setTimeout(tick, state[i] < stepsOf(s) ? 900 : 0);
+  }
+  // Autoplay: after a slide is fully built, wait N seconds and move on.
+  const playBtn = document.getElementById('autoplay'), secs = document.getElementById('autoplay-secs');
+  const playing = () => playBtn && playBtn.getAttribute('aria-pressed') === 'true';
+  function schedulePlay(i) {
+    clearTimeout(playTimer);
+    if (!playing() || i >= slides.length - 1) return;
+    const n = Math.max(3, Number(secs && secs.value) || 20);
+    playTimer = setTimeout(() => { if (cur === i && playing()) { pendingDir = 'fwd'; click('next'); } }, n * 1000);
+  }
+  if (playBtn) {
+    try { const v = localStorage.getItem('yossi-dilemmas-autoplay-secs'); if (v && secs) secs.value = v; } catch {}
+    const paintBtn = () => { playBtn.querySelector('.ap-ico').textContent = playing() ? '⏸' : '▶'; playBtn.querySelector('.ap-label').textContent = playing() ? 'עצירה' : 'ניגון אוטומטי'; };
+    playBtn.addEventListener('click', () => { playBtn.setAttribute('aria-pressed', String(!playing())); paintBtn(); if (playing() && state[cur] >= stepsOf(slides[cur])) schedulePlay(cur); else clearTimeout(playTimer); });
+    if (secs) secs.addEventListener('change', () => { try { localStorage.setItem('yossi-dilemmas-autoplay-secs', secs.value); } catch {} if (playing() && state[cur] >= stepsOf(slides[cur])) schedulePlay(cur); });
+    paintBtn();
   }
 
   function click(id) { internal = true; try { document.getElementById(id).click(); } finally { internal = false; } }
 
   function forward() {
-    if (state[cur] < stepsOf(slides[cur])) { state[cur] += 1; paint(cur, true); return; }
+    if (state[cur] < stepsOf(slides[cur])) { clearTimeout(buildTimer); state[cur] = stepsOf(slides[cur]); paint(cur, true); schedulePlay(cur); return; }
     if (cur < slides.length - 1) { pendingDir = 'fwd'; click('next'); }
   }
   function backward() {
+    clearTimeout(buildTimer); clearTimeout(playTimer);
     if (state[cur] > 0) { state[cur] -= 1; paint(cur, false); return; }
     if (cur > 0) { pendingDir = 'back'; click('prev'); }
   }

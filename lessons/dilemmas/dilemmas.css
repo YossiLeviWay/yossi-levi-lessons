@@ -449,3 +449,14 @@ html.locked body>*:not(#lockscreen){display:none!important}
 #lockscreen button{margin-top:16px;width:100%;font-size:20px;padding:12px;border:0;border-radius:12px;background:#2f5d9e;color:#fff;cursor:pointer}
 #lockscreen .err{min-height:1.4em;margin:10px 0 0;color:#b3261e;font-size:17px}
 #lockscreen .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* hide slides for a given lecture */
+#overview-list .ov-row{display:flex;gap:6px;align-items:stretch}
+#overview-list .ov-row [data-target]{flex:1}
+#overview-list .hide-toggle{flex:0 0 auto;font-size:14px;border-radius:5px;padding:6px 10px;background:#fff;border:1px solid #bccfe6;white-space:nowrap}
+#overview-list .hide-toggle[aria-pressed="true"]{background:#efd6a6;border-color:#d0862a}
+#overview-list [data-target].is-hidden{opacity:.45;text-decoration:line-through}
+#overview-list .hidden-bar{grid-column:1/-1;margin:0 0 4px;display:flex;gap:12px;align-items:center;font-size:16px;color:#5a6a84}
+#overview-list #hidden-reset{background:#efd6a6;border-radius:18px;padding:5px 12px;font-size:15px}
+#notes .hide-current{display:block;width:100%;margin:0 0 16px;border:1px solid #bccfe6;background:#fff;border-radius:14px;padding:9px 12px;font-size:16px;text-align:right}
+#notes .hide-current[aria-pressed="true"]{background:#efd6a6;border-color:#d0862a}

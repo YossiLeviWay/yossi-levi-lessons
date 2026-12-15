@@ -94,14 +94,14 @@
   function schedulePlay(i) {
     stopCountdown();
     if (!playing()) return;
-    if (i >= slides.length - 1) { playBtn.setAttribute('aria-pressed', 'false'); paintBtn(); return; }
+    if (document.getElementById('next').disabled) { playBtn.setAttribute('aria-pressed', 'false'); paintBtn(); return; }
     playEnd = Date.now() + gap() * 1000;
     countTimer = setInterval(paintBtn, 250); paintBtn();
     playTimer = setTimeout(() => { stopCountdown(); if (cur === i && playing()) { pendingDir = 'fwd'; click('next'); } }, gap() * 1000);
   }
   function nextSlideNow() {
     stopCountdown();
-    if (cur < slides.length - 1) { clearTimeout(buildTimer); pendingDir = 'fwd'; click('next'); }
+    if (!document.getElementById('next').disabled) { clearTimeout(buildTimer); pendingDir = 'fwd'; click('next'); }
   }
   if (playBtn) {
     try { const v = localStorage.getItem('yossi-dilemmas-autoplay-secs'); if (v && secs) secs.value = v; } catch {}
@@ -120,12 +120,12 @@
 
   function forward() {
     if (state[cur] < stepsOf(slides[cur])) { clearTimeout(buildTimer); state[cur] = stepsOf(slides[cur]); paint(cur, true); schedulePlay(cur); return; }
-    if (cur < slides.length - 1) { stopCountdown(); pendingDir = 'fwd'; click('next'); }
+    if (!document.getElementById('next').disabled) { stopCountdown(); pendingDir = 'fwd'; click('next'); }
   }
   function backward() {
     clearTimeout(buildTimer); stopCountdown();
     if (state[cur] > 0) { state[cur] -= 1; paint(cur, false); return; }
-    if (cur > 0) { pendingDir = 'back'; click('prev'); }
+    if (!document.getElementById('prev').disabled) { pendingDir = 'back'; click('prev'); }
   }
 
   // Keyboard and clickers (capture phase, before lesson.js).

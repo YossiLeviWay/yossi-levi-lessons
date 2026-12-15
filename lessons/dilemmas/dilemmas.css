@@ -17,10 +17,6 @@ nav button,nav a{background:var(--c-soft)}nav #next{background:var(--c-warm)}
 
 /* ---------- vote slides ---------- */
 .vote-zone{display:flex;gap:28px;align-items:center;flex-wrap:wrap;margin:6px 0 10px}
-.qr-box{background:#fff;border:3px solid var(--c-deep);border-radius:20px;padding:12px 12px 6px;text-align:center;box-shadow:0 10px 30px #2f5d9e22;animation:dl-pop .7s cubic-bezier(.2,1.4,.4,1) both}
-.qr-box[hidden]{display:none}
-.qr-img svg{width:220px;height:220px;display:block}
-.qr-cap{margin:4px 0 0;font-size:calc(17px*var(--text-scale));font-weight:700;color:var(--c-deep)}
 .poll{display:grid;gap:10px;min-width:280px;flex:1;max-width:560px}
 .poll-row{display:grid;grid-template-columns:7em minmax(0,1fr) auto auto auto;gap:10px;align-items:center;font-size:calc(21px*var(--text-scale))}
 .poll-row .pl{font-weight:700}
@@ -206,13 +202,6 @@ nav button,nav a{background:var(--c-soft)}nav #next{background:var(--c-warm)}
 .frag-on .final-q[data-step]{transform:none;filter:blur(8px)}
 .frag-on .final-q[data-step].shown{filter:none;transition:opacity 1.2s,filter 1.6s}
 
-/* lecturer panel: vote link fields */
-#notes .vote-setup{background:#fff;border:2px solid var(--c-soft);border-radius:10px;padding:12px;margin:0 0 16px}
-#notes .vote-setup h3{margin:0 0 6px;font-size:17px}
-#notes .vote-setup input{width:100%;padding:8px;font-size:15px;direction:ltr;border:1px solid #9fb3d1;border-radius:6px}
-#notes .vote-setup p{font-size:14px;margin:6px 0 0;line-height:1.5}
-#notes .vote-setup .vs-row{display:flex;gap:8px;margin-top:8px}
-#notes .vote-setup button{border:0;border-radius:16px;padding:6px 12px;background:var(--c-soft)}
 
 @keyframes dl-pop{0%{transform:scale(.4)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
 @keyframes dl-bump{0%{transform:scale(1)}50%{transform:scale(1.25)}100%{transform:scale(1)}}
@@ -239,4 +228,4 @@ nav button,nav a{background:var(--c-soft)}nav #next{background:var(--c-warm)}
   .scale.idle .beam{animation:none!important}
   .frag-on .final-q[data-step]{filter:none}
 }
-@media print{.qr-box[hidden]{display:none}.data-peek{display:none}}
+@media print{

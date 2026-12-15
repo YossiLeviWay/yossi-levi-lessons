@@ -77,19 +77,41 @@
     };
     buildTimer = setTimeout(tick, state[i] < stepsOf(s) ? 900 : 0);
   }
-  // Autoplay: after a slide is fully built, wait N seconds and move on.
+  // Autoplay: pressing it moves on at once; then each slide builds itself and,
+  // N seconds after it is fully built, the deck moves on. The button shows the countdown.
   const playBtn = document.getElementById('autoplay'), secs = document.getElementById('autoplay-secs');
   const playing = () => playBtn && playBtn.getAttribute('aria-pressed') === 'true';
+  let playEnd = 0, countTimer = null;
+  const gap = () => Math.max(3, Number(secs && secs.value) || 10);
+  function paintBtn() {
+    if (!playBtn) return;
+    playBtn.querySelector('.ap-ico').textContent = playing() ? '⏸' : '▶';
+    let label = 'ניגון אוטומטי';
+    if (playing()) { const left = playEnd ? Math.max(0, Math.ceil((playEnd - Date.now()) / 1000)) : 0; label = playEnd ? 'עצירה · ' + left : 'עצירה'; }
+    playBtn.querySelector('.ap-label').textContent = label;
+  }
+  function stopCountdown() { clearTimeout(playTimer); clearInterval(countTimer); playEnd = 0; paintBtn(); }
   function schedulePlay(i) {
-    clearTimeout(playTimer);
-    if (!playing() || i >= slides.length - 1) return;
-    const n = Math.max(3, Number(secs && secs.value) || 20);
-    playTimer = setTimeout(() => { if (cur === i && playing()) { pendingDir = 'fwd'; click('next'); } }, n * 1000);
+    stopCountdown();
+    if (!playing()) return;
+    if (i >= slides.length - 1) { playBtn.setAttribute('aria-pressed', 'false'); paintBtn(); return; }
+    playEnd = Date.now() + gap() * 1000;
+    countTimer = setInterval(paintBtn, 250); paintBtn();
+    playTimer = setTimeout(() => { stopCountdown(); if (cur === i && playing()) { pendingDir = 'fwd'; click('next'); } }, gap() * 1000);
+  }
+  function nextSlideNow() {
+    stopCountdown();
+    if (cur < slides.length - 1) { clearTimeout(buildTimer); pendingDir = 'fwd'; click('next'); }
   }
   if (playBtn) {
     try { const v = localStorage.getItem('yossi-dilemmas-autoplay-secs'); if (v && secs) secs.value = v; } catch {}
-    const paintBtn = () => { playBtn.querySelector('.ap-ico').textContent = playing() ? '⏸' : '▶'; playBtn.querySelector('.ap-label').textContent = playing() ? 'עצירה' : 'ניגון אוטומטי'; };
-    playBtn.addEventListener('click', () => { playBtn.setAttribute('aria-pressed', String(!playing())); paintBtn(); if (playing() && state[cur] >= stepsOf(slides[cur])) schedulePlay(cur); else clearTimeout(playTimer); });
+    playBtn.addEventListener('click', ev => {
+      ev.stopPropagation();
+      const on = !playing();
+      playBtn.setAttribute('aria-pressed', String(on));
+      if (on) nextSlideNow(); else stopCountdown();
+      paintBtn();
+    });
     if (secs) secs.addEventListener('change', () => { try { localStorage.setItem('yossi-dilemmas-autoplay-secs', secs.value); } catch {} if (playing() && state[cur] >= stepsOf(slides[cur])) schedulePlay(cur); });
     paintBtn();
   }
@@ -98,10 +120,10 @@
 
   function forward() {
     if (state[cur] < stepsOf(slides[cur])) { clearTimeout(buildTimer); state[cur] = stepsOf(slides[cur]); paint(cur, true); schedulePlay(cur); return; }
-    if (cur < slides.length - 1) { pendingDir = 'fwd'; click('next'); }
+    if (cur < slides.length - 1) { stopCountdown(); pendingDir = 'fwd'; click('next'); }
   }
   function backward() {
-    clearTimeout(buildTimer); clearTimeout(playTimer);
+    clearTimeout(buildTimer); stopCountdown();
     if (state[cur] > 0) { state[cur] -= 1; paint(cur, false); return; }
     if (cur > 0) { pendingDir = 'back'; click('prev'); }
   }

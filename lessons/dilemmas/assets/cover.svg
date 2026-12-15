@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="דילמות ניהוליות: דילמה היא לא בעיה">
+  <rect width="800" height="500" fill="#f2f6fb"/>
+  <rect width="800" height="16" fill="#2f5d9e"/>
+  <g transform="translate(30,150) scale(.78)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M170 30V250M120 256h100" stroke="#18263d" stroke-width="10"/>
+    <g transform="rotate(-9 170 30)"><path d="M20 30h300" stroke="#18263d" stroke-width="10"/></g>
+    <path d="M44 54l-38 78M44 54l38 78" stroke="#7d8ca3" stroke-width="3"/>
+    <path d="M-6 132h100a50 16 0 0 1-100 0z" fill="#fbefd6" stroke="#d0862a" stroke-width="5"/>
+    <path d="M296 6l-38 78M296 6l38 78" stroke="#7d8ca3" stroke-width="3"/>
+    <path d="M246 84h100a50 16 0 0 1-100 0z" fill="#dfe8f5" stroke="#2f5d9e" stroke-width="5"/>
+    <circle cx="170" cy="30" r="11" fill="#d0862a" stroke="none"/>
+  </g>
+  <text x="750" y="190" direction="rtl" text-anchor="start" fill="#18263d" font-family="Arial, sans-serif" font-size="60" font-weight="700">דילמות ניהוליות</text>
+  <text x="750" y="252" direction="rtl" text-anchor="start" fill="#2f5d9e" font-family="Arial, sans-serif" font-size="34">דילמה היא לא בעיה</text>
+  <text x="750" y="300" direction="rtl" text-anchor="start" fill="#4a6284" font-family="Arial, sans-serif" font-size="24">מיינים או מערבבים · ניסוי פיגמליון</text>
+</svg>

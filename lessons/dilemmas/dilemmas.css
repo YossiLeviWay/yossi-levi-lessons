@@ -412,3 +412,40 @@ h1.big-q{font-size:calc(clamp(36px,4.2vw,60px)*var(--text-scale));line-height:1.
 .school-grid>.school-photo{grid-column:2;grid-row:1}
 .school-grid>div{grid-column:1;grid-row:1}
 @media (max-width:900px){.school-grid>.school-ico{display:none}}
+
+/* v6: opening question "איזה בית ספר לנהל?" – three illustrated schools */
+.school-pos .pos-art .base{stroke:#c9d6ea;stroke-width:3;stroke-linecap:round}
+.pos-ach .bars rect{fill:var(--c-main,#2f5d9e);transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(.08);transition:transform 1s cubic-bezier(.3,1.3,.4,1)}
+.pos-ach .bars rect:nth-child(2){transition-delay:.15s}.pos-ach .bars rect:nth-child(3){transition-delay:.3s}.pos-ach .bars rect:nth-child(4){transition-delay:.45s}
+.pos-ach.shown .bars rect,html:not(.frag-on) .pos-ach .bars rect{transform:none}
+.pos-ach .star{font-size:22px;fill:#d0862a;opacity:0;transition:opacity .6s 1.2s}
+.pos-ach.shown .star,html:not(.frag-on) .pos-ach .star{opacity:1}
+.pos-trade .spin circle{fill:#d0862a}.pos-trade .spin .hole{fill:#fff7ea}
+.pos-trade .spin path{stroke:#d0862a;stroke-width:9;stroke-linecap:round}
+.pos-trade .g2 .spin path{stroke-width:7}
+.pos-trade .wrench{fill:none;stroke:#18263d;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .6s .9s}
+.pos-trade.shown .wrench,html:not(.frag-on) .pos-trade .wrench{opacity:.85}
+.pos-trade.shown .spin{animation:dl-spin 6s linear infinite}
+.pos-trade.shown .spin.rev{animation:dl-spin-r 3.6s linear infinite}
+@keyframes dl-spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes dl-spin-r{from{transform:rotate(22deg)}to{transform:rotate(-338deg)}}
+.pos-home .house{fill:#fff;stroke:#2f5d9e;stroke-width:5;stroke-linejoin:round}
+.pos-home .heart{fill:#d0862a;transform-box:fill-box;transform-origin:50% 60%;transform:scale(0);transition:transform .9s cubic-bezier(.3,1.5,.4,1) .3s}
+.pos-home.shown .heart,html:not(.frag-on) .pos-home .heart{transform:scale(1)}
+.pos-home.shown .heart{animation:dl-beat 1.6s ease-in-out 1.4s infinite}
+@keyframes dl-beat{0%,100%{transform:scale(1)}15%{transform:scale(1.14)}30%{transform:scale(1)}45%{transform:scale(1.08)}}
+.pos-home .kids circle{fill:#7fa0cf;opacity:0;transition:opacity .6s .9s}
+.pos-home.shown .kids circle,html:not(.frag-on) .pos-home .kids circle{opacity:1}
+@media (prefers-reduced-motion:reduce){.pos-trade .spin,.pos-home .heart{animation:none!important}.pos-ach .bars rect{transition:none}}
+
+/* password lock screen */
+html.locked body>*:not(#lockscreen){display:none!important}
+#lockscreen{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(circle at 30% 20%,#2f5d9e,#18263d 70%);font-family:inherit}
+#lockscreen form{background:#fff;border-radius:24px;padding:32px 36px;width:min(92vw,420px);text-align:center;box-shadow:0 24px 60px #0007;border-top:8px solid #d0862a}
+#lockscreen h1{margin:0 0 6px;font-size:30px;color:#18263d}
+#lockscreen p{margin:0 0 18px;color:#5b6577;font-size:18px}
+#lockscreen input{width:100%;box-sizing:border-box;font-size:24px;padding:12px 14px;border:2px solid #bccfe6;border-radius:12px;text-align:center;letter-spacing:.2em}
+#lockscreen input:focus{outline:3px solid #efd6a6;border-color:#2f5d9e}
+#lockscreen button{margin-top:16px;width:100%;font-size:20px;padding:12px;border:0;border-radius:12px;background:#2f5d9e;color:#fff;cursor:pointer}
+#lockscreen .err{min-height:1.4em;margin:10px 0 0;color:#b3261e;font-size:17px}
+#lockscreen .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}

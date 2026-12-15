@@ -460,3 +460,14 @@ html.locked body>*:not(#lockscreen){display:none!important}
 #overview-list #hidden-reset{background:#efd6a6;border-radius:18px;padding:5px 12px;font-size:15px}
 #notes .hide-current{display:block;width:100%;margin:0 0 16px;border:1px solid #bccfe6;background:#fff;border-radius:14px;padding:9px 12px;font-size:16px;text-align:right}
 #notes .hide-current[aria-pressed="true"]{background:#efd6a6;border-color:#d0862a}
+
+/* school videos */
+.school-video{align-self:flex-start;margin:14px 0 0;border:0;border-radius:24px;padding:10px 20px;background:#18263d;color:#fff;font-size:calc(19px*var(--text-scale));box-shadow:0 8px 20px #18263d33}
+.school-video span{color:#efd6a6;margin-left:4px}
+.school-video:hover{background:#2f5d9e}
+.video-dlg{width:min(1100px,94vw);max-width:none;padding:16px 18px}
+.video-dlg .vd-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.video-dlg h2{margin:0;font-size:22px}
+.video-dlg .vd-frame{position:relative;width:100%;height:min(72vh,620px);background:#000;border-radius:10px;overflow:hidden}
+.video-dlg iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-dlg .vd-note{margin:8px 0 0;font-size:15px;color:#5a6a84}

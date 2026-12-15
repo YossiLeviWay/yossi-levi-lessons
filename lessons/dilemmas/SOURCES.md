@@ -12,5 +12,3 @@
 - Foot, P. (1967). The problem of abortion and the doctrine of the double effect. *Oxford Review*, 5 (דילמת הקרונית).
 - Atlanta Public Schools cheating scandal: 11 educators convicted, 1.4.2015 (NPR).
 - Hirschman, A. O. (1970). *Exit, Voice, and Loyalty*. Harvard University Press (לחלופת מיקוד, בפאנל המרצה).
-
-QR: qrcode-generator 1.4.4, Kazuhiko Arase, MIT license (qrcode.js).

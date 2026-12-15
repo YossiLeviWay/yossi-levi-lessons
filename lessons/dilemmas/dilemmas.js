@@ -1,4 +1,4 @@
-/* dilemmas: balance-scale votes, hand counts, the two-round poll (with optional phone QR), lecturer vote setup. */
+/* dilemmas: balance-scale hand counts, single hand count, the two-round show of hands with comparison. */
 (() => {
   'use strict';
   const store = {
@@ -75,29 +75,4 @@
   css.textContent = '.compare-votes.shown .cv-bar i,html:not(.frag-on) .cv-bar i{width:var(--w)}';
   document.head.append(css);
 
-  // Phone voting: the lecturer pastes a form link in the panel; the slide shows its QR code.
-  const urlKey = n => 'yossi-dilemmas-vote-url-' + n;
-  const getUrl = n => { try { return localStorage.getItem(urlKey(n)) || ''; } catch { return ''; } };
-  function renderQr(n) {
-    const box = document.querySelector('.qr-box[data-qr="' + n + '"]'); if (!box) return;
-    const url = getUrl(n);
-    if (!url || typeof qrcode !== 'function') { box.hidden = true; return; }
-    try { const q = qrcode(0, 'M'); q.addData(url); q.make(); box.querySelector('.qr-img').innerHTML = q.createSvgTag({cellSize: 6, margin: 2, scalable: true}); box.hidden = false; }
-    catch { box.hidden = true; }
-  }
-  renderQr(1); renderQr(2);
-
-  const notes = document.getElementById('notes'), slides = [...document.querySelectorAll('.slide')];
-  function injectSetup() {
-    if (!notes || notes.hidden || notes.querySelector('.vote-setup')) return;
-    const s = slides.find(x => x.classList.contains('active')); if (!s || !s.dataset.vote) return;
-    const n = s.dataset.vote;
-    const box = document.createElement('section'); box.className = 'vote-setup';
-    box.innerHTML = '<h3>קישור לטופס של הצבעה ' + n + '</h3><label class="vs-l"><span class="vs-t">הדביקו כאן את הקישור המקוצר מ־Google Forms. קוד ה־QR יופיע על השקופית.</span><input type="url" inputmode="url" placeholder="https://forms.gle/..."></label><div class="vs-row"><button type="button" class="vs-save">שמירה</button><button type="button" class="vs-clear">ניקוי</button></div><p>בלי קישור, השקופית מציגה רק ספירת ידיים (+ / −). את מספרי הטופס אפשר להקליד בכפתורים לפני החשיפה בשקופית 19.</p>';
-    const inp = box.querySelector('input'); inp.value = getUrl(n);
-    box.querySelector('.vs-save').onclick = () => { try { localStorage.setItem(urlKey(n), inp.value.trim()); } catch {} renderQr(n); };
-    box.querySelector('.vs-clear').onclick = () => { inp.value = ''; try { localStorage.removeItem(urlKey(n)); } catch {} renderQr(n); };
-    const h2 = notes.querySelector('h2'); if (h2) h2.after(box); else notes.prepend(box);
-  }
-  if (notes) new MutationObserver(injectSetup).observe(notes, {childList: true, attributes: true, attributeFilter: ['hidden']});
 })();

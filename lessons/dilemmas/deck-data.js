@@ -72,8 +72,8 @@ window.YOSSI_DECK={
   },
   {
    "id": "04",
-   "title": "עד עכשיו לא אמרתי מאיפה אני מגיע",
-   "section": "מאיפה אני מגיע",
+   "title": "בית ספר בתוך מפעל",
+   "section": "בית הספר שלי",
    "kind": "school",
    "questions": [
     {

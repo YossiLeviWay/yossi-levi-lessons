@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="בועות דיבור עם סימני שאלה">
+<rect width="800" height="450" fill="#f2f6fb"/>
+<circle cx="640" cy="90" r="120" fill="#e3ecf8"/><circle cx="120" cy="400" r="150" fill="#fdf6e8"/>
+<g transform="translate(150 70)"><path d="M0 40a40 40 0 0 1 40-40h300a40 40 0 0 1 40 40v130a40 40 0 0 1-40 40H120l-60 50 10-50H40A40 40 0 0 1 0 170z" fill="#fff" stroke="#2f5d9e" stroke-width="6"/>
+<text x="190" y="150" font-family="Arial,sans-serif" font-size="140" font-weight="700" fill="#d0862a" text-anchor="middle">?</text></g>
+<g transform="translate(420 210)"><path d="M0 30a30 30 0 0 1 30-30h200a30 30 0 0 1 30 30v90a30 30 0 0 1-30 30h-30l10 40-55-40H30A30 30 0 0 1 0 120z" fill="#bccfe6" stroke="#2f5d9e" stroke-width="5"/>
+<circle cx="80" cy="76" r="12" fill="#1f2a3a"/><circle cx="130" cy="76" r="12" fill="#1f2a3a"/><circle cx="180" cy="76" r="12" fill="#1f2a3a"/></g>
+</svg>

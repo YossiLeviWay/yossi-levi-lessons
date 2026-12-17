@@ -1,0 +1,34 @@
+/* סרגל המצגת המשותף: מעוצב מחדש כ"מעגן" צף, בלי לשנות את השקופיות עצמן.
+   נטען אחרון בכל מצגת שיש בה הסרגל הרגיל (nav aria-label="ניווט במצגת"). */
+nav[aria-label="ניווט במצגת"]{
+ --dock-ink:#1f2a25;--dock-btn:#eef2ef;--dock-btn-hover:#e1e9e4;--dock-primary:#2c5444;--dock-primary-hover:#21423a;
+ position:sticky;bottom:10px;z-index:5;
+ width:fit-content;max-width:calc(100% - 20px);margin:0 auto 10px;
+ gap:4px;padding:6px 8px;
+ background:rgba(255,254,251,.9);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);
+ border:1px solid rgba(31,42,37,.1);border-radius:22px;
+ box-shadow:0 2px 4px rgba(31,42,37,.05),0 12px 32px rgba(31,42,37,.14);
+}
+nav[aria-label="ניווט במצגת"] button,nav[aria-label="ניווט במצגת"] a{
+ background:var(--dock-btn);color:var(--dock-ink);border-radius:14px;line-height:1.3;
+ transition:background-color .15s,translate .15s cubic-bezier(.2,.75,.25,1);
+}
+nav[aria-label="ניווט במצגת"] button:hover:not(:disabled),nav[aria-label="ניווט במצגת"] a:hover{background:var(--dock-btn-hover)}
+nav[aria-label="ניווט במצגת"] button:active:not(:disabled){translate:0 1px}
+nav[aria-label="ניווט במצגת"] button:focus-visible,nav[aria-label="ניווט במצגת"] a:focus-visible{outline:3px solid var(--dock-ink);outline-offset:2px}
+/* "כל המצגות": קישור שקט בקצה */
+nav[aria-label="ניווט במצגת"]>a:first-child{background:none;text-decoration:underline;text-decoration-color:rgba(31,42,37,.3);text-underline-offset:4px;margin-inline-end:4px}
+/* הפעולה הראשית: הבאה */
+nav[aria-label="ניווט במצגת"] #next{background:var(--dock-primary);color:#fdfcf8;font-weight:700;padding-inline:18px}
+nav[aria-label="ניווט במצגת"] #next:hover:not(:disabled){background:var(--dock-primary-hover)}
+nav[aria-label="ניווט במצגת"] #prev{background:#fff;box-shadow:inset 0 0 0 1px rgba(31,42,37,.16)}
+nav[aria-label="ניווט במצגת"] output{font-variant-numeric:tabular-nums;color:#3e4b44}
+nav[aria-label="ניווט במצגת"] #count{font-weight:700}
+nav[aria-label="ניווט במצגת"] .text-controls{background:var(--dock-btn);border-radius:14px;padding:0 2px;gap:0}
+nav[aria-label="ניווט במצגת"] .text-controls button{background:none}
+nav[aria-label="ניווט במצגת"] .text-controls button:hover:not(:disabled){background:var(--dock-btn-hover)}
+nav[aria-label="ניווט במצגת"] .text-controls output{min-width:48px;font-size:14px}
+nav[aria-label="ניווט במצגת"] #lecturer[aria-expanded=true]{background:var(--dock-ink);color:#fdfcf8}
+@media(max-width:600px){nav[aria-label="ניווט במצגת"]{bottom:6px;border-radius:18px;max-width:calc(100% - 12px)}}
+@media(prefers-reduced-motion:reduce){nav[aria-label="ניווט במצגת"] *{transition:none!important}}
+@media print{nav[aria-label="ניווט במצגת"]{display:none}}

@@ -3,16 +3,16 @@
 <script src="../access-gate.js?v=20261217g1"></script>
 <style>
 @font-face{font-family:Hebrew;src:url('../assets/hebrew.ttf')}
-*{box-sizing:border-box}body{margin:0;color:#29332e;background:#f7f9f7;font-family:Hebrew,Arial,sans-serif;font-size:17px;line-height:1.55}
-header{max-width:1200px;margin:auto;padding:22px 32px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #bbd3c5}
-header img{width:180px;display:block;filter:grayscale(1) brightness(.35)}header a{color:inherit}
+*{box-sizing:border-box}body{margin:0;color:#1f2a25;background:#f6f4ee;font-family:Hebrew,Arial,sans-serif;font-size:17px;line-height:1.55}
+header{max-width:1200px;margin:auto;padding:18px 32px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e3dfd3}
+header img{width:160px;display:block;filter:grayscale(1) brightness(.35)}header a{color:inherit}
 main{max-width:1200px;margin:28px auto 70px;padding:0 32px}h1{font-size:clamp(1.8rem,4vw,2.6rem);margin:0 0 6px;line-height:1.3}h2{font-size:22px;margin:0 0 12px}
-.lead{margin:0 0 26px;font-size:19px}.card{background:#fff;border:1px solid #bbd3c5;border-radius:22px;padding:24px 28px;margin-bottom:24px}
+.lead{margin:0 0 26px;font-size:19px}.card{background:#fffdf9;border:1px solid #e3dfd3;border-radius:24px;padding:24px 28px;margin-bottom:24px;box-shadow:0 1px 2px rgba(31,42,37,.06),0 2px 8px rgba(31,42,37,.05)}
 label{font-weight:700}input[type=password],input[type=text]{font:inherit;padding:9px 12px;border:2px solid #bbd3c5;border-radius:12px;min-width:0}
-input:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #eac1ad;outline-offset:2px}
-button,select{font:inherit;font-weight:700;border:0;border-radius:40px;padding:9px 20px;cursor:pointer;background:#bbd3c5;color:#29332e}button:hover{background:#eac1ad}
-button.ghost{background:transparent;border:2px solid #bbd3c5;padding:7px 16px}button.small{font-size:15px;padding:6px 14px}button:disabled{opacity:.55;cursor:wait}
-select{background:#fff;border:2px solid #bbd3c5;padding:7px 14px}
+input:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #1f2a25;outline-offset:2px}
+button,select{font:inherit;font-weight:700;border:0;border-radius:40px;padding:9px 20px;cursor:pointer;background:#2c5444;color:#fdfcf8;transition:background-color .15s}button:hover{background:#21423a}
+button.ghost{background:transparent;color:#1f2a25;border:2px solid #bbd3c5;padding:7px 16px}button.ghost:hover{background:#e6efe9}button.small{font-size:15px;padding:6px 14px}button:disabled{opacity:.55;cursor:wait}
+select{background:#fff;color:#1f2a25;border:2px solid #bbd3c5;padding:7px 14px}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.stack{display:grid;gap:10px;max-width:420px}
 .msg{min-height:1.5em;margin:10px 0 0;font-weight:700}.msg.err{color:#a32d2d}.msg.ok{color:#2b6a4a}
 .note{font-size:15px;color:#4c5a53;margin:8px 0 0}
@@ -24,7 +24,7 @@ td{padding:12px 10px;border-bottom:1px solid #e3ece6;vertical-align:middle}tr.se
 .modes label:has(input:focus-visible){outline:3px solid #eac1ad;outline-offset:-3px}
 .pw{display:flex;gap:6px;align-items:center}.pw input{width:150px}.pw[hidden]{display:none}
 .hide{font-weight:400;font-size:15px;white-space:nowrap}
-.bulk{position:sticky;top:0;z-index:2;background:#29332e;color:#fff;border-radius:18px;padding:12px 18px;margin-bottom:14px}.bulk[hidden]{display:none}.bulk label{color:#fff}
+.bulk{position:sticky;top:0;z-index:2;background:#29332e;color:#fff;border-radius:18px;padding:12px 18px;margin-bottom:14px}.bulk[hidden]{display:none}.bulk label{color:#fff}.bulk #bulk-apply{background:#bbd3c5;color:#1f2a25}.bulk #bulk-apply:hover{background:#d5e4da}.bulk button.ghost:hover{background:rgba(255,255,255,.12)}
 .save{position:sticky;bottom:0;background:#fff;border-top:2px solid #bbd3c5;padding:14px 0;margin-top:10px}
 .changed{color:#c06a1a;font-weight:700}
 details summary{cursor:pointer;font-weight:700}ol{padding-inline-start:22px}

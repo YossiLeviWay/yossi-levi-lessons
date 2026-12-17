@@ -1,13 +1,11 @@
 {
   "version": 1,
-  "lessons": {
-    "dilemmas": {
-      "mode": "password",
-      "lock": {
-        "salt": "EVSmrQUxJ+HWWxbG69hUGQ==",
-        "iter": 100000,
-        "check": "TP95ql9p27D1f7B4nIxdZ9+NmpKjhLxzGW/pi/Z+LiQ="
-      }
-    }
-  }
+  "updated": "2026-12-17T18:33:42.099Z",
+  "admin": {
+    "salt": "py749JxZug/CnVTFo6FcQA==",
+    "iter": 100000,
+    "check": "kcdue6XTNhR0ejPuq6TDKa0HTVofHDyx5M2NiFEP3V0=",
+    "encSalt": "YiF8W1QY6sOQgGYu8GpexA=="
+  },
+  "lessons": {}
 }

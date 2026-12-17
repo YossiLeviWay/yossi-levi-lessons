@@ -21,3 +21,4 @@ body[data-audience=teachers] .lesson:nth-child(even) .cover{background:#fdf6e8}
 body[data-audience=teachers] .start{background:#bccfe6}
 body[data-audience=teachers] .start:hover{background:#efd6a6}
 @media(prefers-reduced-motion:reduce){.library.swap .lesson{animation:none}}
+.access-badge{display:inline-block;align-self:flex-start;margin:0 0 14px;padding:3px 12px;border-radius:20px;background:#f3f7f4;border:1px solid #bbd3c5;font-size:15px;font-weight:700}.lesson.blocked{opacity:.62}.lesson.blocked .access-badge{background:#fbe9e5;border-color:#eac1ad}.admin-link{float:left;font-size:14px;opacity:.7}

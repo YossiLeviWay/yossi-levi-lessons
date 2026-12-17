@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>ניהול גישה למצגות</title>
+<script src="../access-gate.js?v=20261217g1"></script>
+<style>
+@font-face{font-family:Hebrew;src:url('../assets/hebrew.ttf')}
+*{box-sizing:border-box}body{margin:0;color:#29332e;background:#f7f9f7;font-family:Hebrew,Arial,sans-serif;font-size:17px;line-height:1.55}
+header{max-width:1200px;margin:auto;padding:22px 32px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #bbd3c5}
+header img{width:180px;display:block;filter:grayscale(1) brightness(.35)}header a{color:inherit}
+main{max-width:1200px;margin:28px auto 70px;padding:0 32px}h1{font-size:clamp(1.8rem,4vw,2.6rem);margin:0 0 6px;line-height:1.3}h2{font-size:22px;margin:0 0 12px}
+.lead{margin:0 0 26px;font-size:19px}.card{background:#fff;border:1px solid #bbd3c5;border-radius:22px;padding:24px 28px;margin-bottom:24px}
+label{font-weight:700}input[type=password],input[type=text]{font:inherit;padding:9px 12px;border:2px solid #bbd3c5;border-radius:12px;min-width:0}
+input:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #eac1ad;outline-offset:2px}
+button,select{font:inherit;font-weight:700;border:0;border-radius:40px;padding:9px 20px;cursor:pointer;background:#bbd3c5;color:#29332e}button:hover{background:#eac1ad}
+button.ghost{background:transparent;border:2px solid #bbd3c5;padding:7px 16px}button.small{font-size:15px;padding:6px 14px}button:disabled{opacity:.55;cursor:wait}
+select{background:#fff;border:2px solid #bbd3c5;padding:7px 14px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.stack{display:grid;gap:10px;max-width:420px}
+.msg{min-height:1.5em;margin:10px 0 0;font-weight:700}.msg.err{color:#a32d2d}.msg.ok{color:#2b6a4a}
+.note{font-size:15px;color:#4c5a53;margin:8px 0 0}
+table{width:100%;border-collapse:separate;border-spacing:0}th{text-align:right;font-size:15px;color:#4c5a53;padding:8px 10px;border-bottom:2px solid #bbd3c5}
+td{padding:12px 10px;border-bottom:1px solid #e3ece6;vertical-align:middle}tr.sel td{background:#f3f7f4}
+.title{font-weight:700}.aud{display:inline-block;font-size:13px;padding:1px 10px;border-radius:20px;background:#eef5f1;margin-top:3px}.aud.t{background:#e6eef8}
+.modes{display:inline-flex;border:2px solid #bbd3c5;border-radius:40px;overflow:hidden}.modes label{font-weight:400;padding:6px 13px;cursor:pointer;font-size:15px;white-space:nowrap}
+.modes input{position:absolute;opacity:0;pointer-events:none}.modes label:has(input:checked){background:#bbd3c5;font-weight:700}.modes label.b:has(input:checked){background:#f2c9c0}
+.modes label:has(input:focus-visible){outline:3px solid #eac1ad;outline-offset:-3px}
+.pw{display:flex;gap:6px;align-items:center}.pw input{width:150px}.pw[hidden]{display:none}
+.hide{font-weight:400;font-size:15px;white-space:nowrap}
+.bulk{position:sticky;top:0;z-index:2;background:#29332e;color:#fff;border-radius:18px;padding:12px 18px;margin-bottom:14px}.bulk[hidden]{display:none}.bulk label{color:#fff}
+.save{position:sticky;bottom:0;background:#fff;border-top:2px solid #bbd3c5;padding:14px 0;margin-top:10px}
+.changed{color:#c06a1a;font-weight:700}
+details summary{cursor:pointer;font-weight:700}ol{padding-inline-start:22px}
+@media(max-width:860px){main,header{padding-inline:16px}thead{display:none}tr{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;padding:12px 0;border-bottom:1px solid #e3ece6}td{border:0;padding:2px 4px}td:nth-child(n+3){grid-column:2}}
+</style></head>
+<body><header><a href="../" aria-label="חזרה לכל המצגות"><img src="../assets/signature.png" alt="יוסי לוי"></a><a href="../">לכל המצגות</a></header>
+<main>
+<h1>ניהול גישה למצגות</h1><p class="lead">כאן קובעים לכל מצגת: פתוחה לכולם, נעולה בסיסמה, או חסומה.</p>
+
+<section class="card" id="login-card" aria-labelledby="login-title">
+ <h2 id="login-title">כניסה לפאנל</h2>
+ <form id="login" class="stack" novalidate>
+  <p id="first-note" class="note" hidden>זו הכניסה הראשונה. בחרי סיסמת ניהול (לפחות 8 תווים). היא תישמר רק אחרי השמירה הראשונה.</p>
+  <label for="admin-pw">סיסמת ניהול</label><input id="admin-pw" type="password" autocomplete="current-password">
+  <div id="confirm-wrap" class="stack" hidden><label for="admin-pw2">שוב את אותה סיסמה</label><input id="admin-pw2" type="password" autocomplete="new-password"></div>
+  <div><button type="submit">כניסה</button></div>
+  <p id="login-msg" class="msg err" role="alert"></p>
+ </form>
+</section>
+
+<div id="app" hidden>
+ <section class="card" aria-labelledby="list-title">
+  <h2 id="list-title">המצגות</h2>
+  <p class="note">סמני מצגת אחת או יותר כדי לקבוע לכולן יחד. סיסמה לכל מצגת נקבעת בשורה שלה.</p>
+  <div class="bulk row" id="bulk" hidden aria-live="polite">
+   <span id="bulk-count"></span>
+   <label for="bulk-mode">לקבוע:</label><select id="bulk-mode"><option value="open">פתוחה</option><option value="password">בסיסמה</option><option value="blocked">חסומה</option></select>
+   <label for="bulk-pw">סיסמה:</label><input id="bulk-pw" type="text" autocomplete="off" placeholder="אותה סיסמה לכולן">
+   <button type="button" id="bulk-apply">החלה על המסומנות</button><button type="button" class="ghost small" id="bulk-clear" style="color:#fff;border-color:#fff">ביטול הסימון</button>
+  </div>
+  <table><thead><tr><th><input type="checkbox" id="all" aria-label="סימון כל המצגות"></th><th>מצגת</th><th>מצב</th><th>סיסמה</th><th>עמוד הבית</th></tr></thead><tbody id="rows"></tbody></table>
+  <div class="save row">
+   <button type="button" id="save">שמירה ופרסום באתר</button><button type="button" class="ghost" id="download">הורדת קובץ ההגדרות</button>
+   <span id="dirty" class="changed" hidden>יש שינויים שלא נשמרו</span>
+   <p id="save-msg" class="msg" role="status" style="flex-basis:100%"></p>
+  </div>
+ </section>
+
+ <section class="card" aria-labelledby="gh-title">
+  <h2 id="gh-title">חיבור לגיטהאב (פעם אחת בכל מחשב)</h2>
+  <p>כדי שהשמירה תתפרסם באתר, הפאנל כותב את הקובץ <code>access.json</code> ישירות למאגר. לשם כך צריך מפתח גישה של גיטהאב.</p>
+  <div class="row"><label for="gh-token">מפתח גישה</label><input id="gh-token" type="password" autocomplete="off" style="flex:1;min-width:240px" placeholder="github_pat_..."><button type="button" class="ghost" id="gh-save">שמירת המפתח במחשב הזה</button><button type="button" class="ghost" id="gh-forget">מחיקת המפתח</button></div>
+  <p id="gh-msg" class="msg" role="status"></p>
+  <details><summary>איך יוצרים מפתח גישה?</summary><ol>
+   <li>פותחים את <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">יצירת מפתח חדש בגיטהאב</a>.</li>
+   <li>שם: "פאנל מצגות". תוקף: עד שנה.</li>
+   <li>ב־Repository access בוחרים Only select repositories ואז <b>yossi-levi-lessons</b>.</li>
+   <li>ב־Permissions, תחת Repository permissions, מגדירים <b>Contents</b> ל־Read and write.</li>
+   <li>לוחצים Generate token, מעתיקים ומדביקים כאן.</li>
+  </ol><p class="note">המפתח נשמר רק בדפדפן של המחשב הזה. בלי מפתח אפשר להוריד את קובץ ההגדרות ולהעלות אותו ידנית לתיקייה הראשית של המאגר.</p></details>
+ </section>
+
+ <section class="card" aria-labelledby="dev-title">
+  <h2 id="dev-title">המחשב הזה</h2>
+  <label class="hide" style="font-size:17px"><input type="checkbox" id="bypass"> במחשב הזה כל המצגות נפתחות לי בלי סיסמה</label>
+  <p class="note">כדי לבדוק איך הסטודנטיות רואות את הנעילה, בטלי את הסימון או פתחי חלון גלישה בסתר.</p>
+ </section>
+
+ <section class="card" aria-labelledby="chg-title">
+  <h2 id="chg-title">החלפת סיסמת הניהול</h2>
+  <form id="chg" class="row" novalidate><label for="new-pw">סיסמה חדשה</label><input id="new-pw" type="password" autocomplete="new-password"><label for="new-pw2">שוב</label><input id="new-pw2" type="password" autocomplete="new-password"><button type="submit" class="ghost">החלפה</button></form>
+  <p id="chg-msg" class="msg" role="status"></p><p class="note">ההחלפה נכנסת לתוקף אחרי "שמירה ופרסום באתר".</p>
+ </section>
+
+ <section class="card"><h2>חשוב לדעת</h2>
+  <p class="note">הנעילה עוצרת את מי שנכנסת לאתר. המאגר בגיטהאב ציבורי, ולכן מי שמחפשת במכוון את קבצי המקור שם יכולה לראות אותם. דפי העבודה ב־PDF נשארים בכתובת שלהם, אבל הקישור אליהם מוסתר בעמוד הבית למצגת נעולה או חסומה.</p>
+  <p class="note">אחרי שמירה, האתר מתעדכן בתוך דקה או שתיים.</p>
+ </section>
+</div>
+</main>
+<script src="../catalog.js?v=20261217g1"></script>
+<script>
+(()=>{'use strict';
+const A=window.YossiAccess,$=id=>document.getElementById(id),enc=new TextEncoder(),dec=new TextDecoder();
+const OWNER='YossiLeviWay',REPO='yossi-levi-lessons',PATH='access.json',BRANCH='main',TOKEN_KEY='yossi-access-gh-token';
+const MODES={open:'פתוחה',password:'בסיסמה',blocked:'חסומה'};
+let cfg={version:1,lessons:{}},adminPw='',aesKey=null,state={},dirty=false,newAdmin=null;
+const ls={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}},del:k=>{try{localStorage.removeItem(k)}catch{}}};
+const msg=(el,t,kind)=>{el.textContent=t;el.className='msg'+(kind?' '+kind:'')};
+const gh=(path,opt={})=>fetch('https://api.github.com/repos/'+OWNER+'/'+REPO+'/'+path,{...opt,cache:'no-store',headers:{Accept:'application/vnd.github+json','Authorization':'Bearer '+ls.get(TOKEN_KEY),...(opt.headers||{})}});
+const toB64=s=>{const b=enc.encode(s);let r='';for(let i=0;i<b.length;i+=0x8000)r+=String.fromCharCode(...b.subarray(i,i+0x8000));return btoa(r)};
+const fromB64=s=>dec.decode(Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+
+async function fetchConfig(){
+ if(ls.get(TOKEN_KEY)){try{const r=await gh('contents/'+PATH+'?ref='+BRANCH);if(r.ok){const j=await r.json();return JSON.parse(fromB64(j.content))}if(r.status===404)return{version:1,lessons:{}}}catch{}}
+ try{return await A.loadConfig()}catch{return{version:1,lessons:{}}}
+}
+async function aesFrom(pw,salt){const base=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:A.unb64(salt),iterations:A.ITER},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function seal(key,text){const iv=crypto.getRandomValues(new Uint8Array(12));return{iv:A.b64(iv),ct:A.b64(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,enc.encode(text)))}}
+async function unseal(key,box){try{return dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:A.unb64(box.iv)},key,A.unb64(box.ct)))}catch{return''}}
+
+/* כניסה */
+(async()=>{
+ cfg=await fetchConfig();
+ if(!cfg.admin){$('first-note').hidden=false;$('confirm-wrap').hidden=false;$('admin-pw').autocomplete='new-password';$('login').querySelector('button').textContent='יצירת סיסמה וכניסה'}
+ $('admin-pw').focus();
+})();
+$('login').onsubmit=async e=>{e.preventDefault();const pw=$('admin-pw').value,m=$('login-msg'),btn=e.target.querySelector('button');
+ if(!window.crypto||!crypto.subtle){msg(m,'הדפדפן לא תומך בהצפנה. פתחי את הפאנל בכרום או באדג׳ בכתובת האתר (https).','err');return}
+ btn.disabled=true;msg(m,'');
+ try{
+  if(!cfg.admin){
+   if(pw.length<8){msg(m,'הסיסמה צריכה לכלול לפחות 8 תווים.','err');return}
+   if(pw!==$('admin-pw2').value){msg(m,'שתי הסיסמאות לא זהות.','err');return}
+   const {record,token}=await A.makeRecord(pw);record.encSalt=A.rand(16);newAdmin={record,token};cfg.admin=record;ls.set(A.ADMIN_KEY,token);dirty=true;
+  }else{
+   const token=await A.tokenFor(pw,cfg.admin);if(!token){msg(m,'הסיסמה אינה נכונה.','err');$('admin-pw').select();return}
+   if(ls.get(A.ADMIN_KEY)!==null||!ls.get('yossi-access-bypass-off'))ls.set(A.ADMIN_KEY,token);
+  }
+  adminPw=pw;aesKey=await aesFrom(pw,cfg.admin.encSalt);await buildState();
+  $('login-card').hidden=true;$('app').hidden=false;$('admin-pw').value='';render();setDirty(dirty);
+  $('bypass').checked=await A.isAdmin(cfg)||!!newAdmin;$('gh-token').value=ls.get(TOKEN_KEY)||'';
+  if(!ls.get(TOKEN_KEY))msg($('save-msg'),'כדי לפרסם שינויים צריך לחבר פעם אחת מפתח גיטהאב (בהמשך העמוד).','');
+ }finally{btn.disabled=false}
+};
+
+async function buildState(){
+ state={};
+ for(const l of window.LESSONS){const r=(cfg.lessons||{})[l.id]||{};
+  state[l.id]={mode:r.mode||'open',hidden:!!r.hidden,pw:r.enc?await unseal(aesKey,r.enc):'',lock:r.lock||null,sel:false,orig:r};}
+}
+function setDirty(v){dirty=v;$('dirty').hidden=!v}
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+
+/* טבלה */
+function render(){
+ const rows=$('rows');rows.replaceChildren();
+ for(const l of window.LESSONS){const s=state[l.id],tr=document.createElement('tr');tr.className=s.sel?'sel':'';
+  const c0=document.createElement('td'),cb=document.createElement('input');cb.type='checkbox';cb.checked=s.sel;cb.setAttribute('aria-label','סימון '+l.title);cb.onchange=()=>{s.sel=cb.checked;tr.className=s.sel?'sel':'';bulkUi()};c0.append(cb);
+  const c1=document.createElement('td');const t=document.createElement('div');t.className='title';t.textContent=l.title;const a=document.createElement('span');a.className='aud'+(l.audience==='teachers'?' t':'');a.textContent=l.audience==='teachers'?'עובדי הוראה':'תומכות חינוך';
+  const open=document.createElement('a');open.href='../'+l.url;open.target='_blank';open.rel='noopener';open.textContent='פתיחה';open.style.cssText='margin-inline-start:10px;font-size:14px';c1.append(t,a,open);
+  const c2=document.createElement('td'),g=document.createElement('div');g.className='modes';g.setAttribute('role','radiogroup');g.setAttribute('aria-label','מצב עבור '+l.title);
+  const c3=document.createElement('td'),pw=document.createElement('div');pw.className='pw';
+  const inp=document.createElement('input');inp.type='text';inp.autocomplete='off';inp.value=s.pw;inp.placeholder=s.lock&&!s.orig.enc?'הסיסמה הקודמת נשמרת':'סיסמה למצגת';inp.setAttribute('aria-label','סיסמה עבור '+l.title);inp.oninput=()=>{s.pw=inp.value;setDirty(true)};
+  const gen=document.createElement('button');gen.type='button';gen.className='ghost small';gen.textContent='אקראית';gen.setAttribute('aria-label','סיסמה אקראית עבור '+l.title);gen.onclick=()=>{inp.value=s.pw=randomPw();setDirty(true)};
+  pw.append(inp,gen);pw.hidden=s.mode!=='password';c3.append(pw);
+  for(const [v,label] of Object.entries(MODES)){const lab=document.createElement('label');if(v==='blocked')lab.className='b';const r=document.createElement('input');r.type='radio';r.name='m-'+l.id;r.value=v;r.checked=s.mode===v;
+   r.onchange=()=>{s.mode=v;pw.hidden=v!=='password';setDirty(true);if(v==='password'&&!s.pw)inp.focus()};lab.append(r,document.createTextNode(label));g.append(lab)}
+  c2.append(g);
+  const c4=document.createElement('td'),hl=document.createElement('label');hl.className='hide';const h=document.createElement('input');h.type='checkbox';h.checked=s.hidden;h.onchange=()=>{s.hidden=h.checked;setDirty(true)};hl.append(h,document.createTextNode(' להסתיר'));c4.append(hl);
+  tr.append(c0,c1,c2,c3,c4);rows.append(tr)}
+ bulkUi();
+}
+function randomPw(){const chars='abcdefghjkmnpqrstuvwxyz23456789';const b=crypto.getRandomValues(new Uint8Array(6));return Array.from(b,x=>chars[x%chars.length]).join('')}
+function bulkUi(){const n=Object.values(state).filter(s=>s.sel).length;$('bulk').hidden=!n;$('bulk-count').textContent='נבחרו '+n;$('all').checked=n===window.LESSONS.length;$('all').indeterminate=n>0&&n<window.LESSONS.length;$('bulk-pw').hidden=$('bulk-mode').value!=='password';document.querySelector('label[for=bulk-pw]').hidden=$('bulk-pw').hidden}
+$('all').onchange=e=>{for(const s of Object.values(state))s.sel=e.target.checked;render()};
+$('bulk-mode').onchange=bulkUi;
+$('bulk-clear').onclick=()=>{for(const s of Object.values(state))s.sel=false;render()};
+$('bulk-apply').onclick=()=>{const mode=$('bulk-mode').value,pw=$('bulk-pw').value.trim();
+ if(mode==='password'&&!pw){$('bulk-pw').focus();msg($('save-msg'),'כתבי סיסמה לפני ההחלה.','err');return}
+ for(const s of Object.values(state))if(s.sel){s.mode=mode;if(mode==='password')s.pw=pw}
+ setDirty(true);render();msg($('save-msg'),'ההגדרה הוחלה. אל תשכחי לשמור.','ok')};
+
+/* בניית הקובץ */
+async function buildConfig(){
+ const out={version:1,updated:new Date().toISOString(),admin:cfg.admin,lessons:{}};
+ for(const l of window.LESSONS){const s=state[l.id];
+  if(s.mode==='password'){const pw=s.pw.trim();
+   if(!pw&&s.lock&&!s.orig.enc&&s.orig.mode==='password'){out.lessons[l.id]={mode:'password',lock:s.lock};if(s.hidden)out.lessons[l.id].hidden=true;continue}
+   if(!pw)throw Error('חסרה סיסמה למצגת "'+l.title+'".');
+   let lock=s.lock;const prev=s.orig.enc?await unseal(aesKey,s.orig.enc):null;
+   if(!lock||prev!==pw||s.orig.reseal){lock=(await A.makeRecord(pw)).record}
+   s.lock=lock;out.lessons[l.id]={mode:'password',lock,enc:await seal(aesKey,pw)}}
+  else if(s.mode==='blocked')out.lessons[l.id]={mode:'blocked'};
+  if(s.hidden)(out.lessons[l.id]=out.lessons[l.id]||{mode:'open'}).hidden=true;
+ }
+ return out;
+}
+$('download').onclick=async()=>{try{const c=await buildConfig();const blob=new Blob([JSON.stringify(c,null,2)+'\n'],{type:'application/json'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='access.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);msg($('save-msg'),'הקובץ הורד. יש להעלות אותו לתיקייה הראשית של המאגר במקום הקובץ הקיים.','ok')}catch(e){msg($('save-msg'),e.message,'err')}};
+$('save').onclick=async()=>{const m=$('save-msg'),btn=$('save');
+ if(!ls.get(TOKEN_KEY)){msg(m,'קודם צריך לשמור מפתח גיטהאב (בחלק הבא בעמוד), או להשתמש ב"הורדת קובץ ההגדרות".','err');$('gh-token').focus();return}
+ btn.disabled=true;msg(m,'שומרת...');
+ try{const c=await buildConfig();let sha;
+  const cur=await gh('contents/'+PATH+'?ref='+BRANCH);if(cur.ok)sha=(await cur.json()).sha;else if(cur.status!==404)throw Error(ghErr(cur.status));
+  const r=await gh('contents/'+PATH,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:'עדכון הרשאות גישה למצגות',content:toB64(JSON.stringify(c,null,2)+'\n'),branch:BRANCH,...(sha?{sha}:{})})});
+  if(!r.ok)throw Error(ghErr(r.status));
+  cfg=c;for(const l of window.LESSONS){state[l.id].orig=c.lessons[l.id]||{}}newAdmin=null;setDirty(false);
+  const locked=Object.values(c.lessons).filter(x=>x.mode==='password').length,blocked=Object.values(c.lessons).filter(x=>x.mode==='blocked').length;
+  msg(m,'נשמר! '+locked+' בסיסמה, '+blocked+' חסומות. האתר יתעדכן בתוך דקה או שתיים.','ok');
+ }catch(e){msg(m,e.message||'השמירה נכשלה.','err')}finally{btn.disabled=false}};
+const ghErr=s=>s===401?'מפתח הגיטהאב לא תקין או שפג תוקפו.':s===403||s===404?'למפתח אין הרשאת כתיבה למאגר yossi-levi-lessons (Contents: Read and write).':s===409?'הקובץ השתנה בינתיים. רענני את העמוד ונסי שוב.':'השמירה נכשלה (קוד '+s+').';
+
+/* גיטהאב */
+$('gh-save').onclick=async()=>{const v=$('gh-token').value.trim(),m=$('gh-msg');if(!v){msg(m,'הדביקי מפתח.','err');return}
+ ls.set(TOKEN_KEY,v);msg(m,'בודקת...');
+ try{const r=await gh('');if(!r.ok)throw Error(ghErr(r.status));const j=await r.json();if(!j.permissions||!j.permissions.push)throw Error(ghErr(403));msg(m,'המפתח עובד ונשמר במחשב הזה.','ok');msg($('save-msg'),'')}catch(e){msg(m,e.message,'err')}};
+$('gh-forget').onclick=()=>{ls.del(TOKEN_KEY);$('gh-token').value='';msg($('gh-msg'),'המפתח נמחק מהמחשב הזה.','ok')};
+
+/* מחשב זה */
+$('bypass').onchange=async e=>{if(e.target.checked){const t=newAdmin?newAdmin.token:await A.tokenFor(adminPw,cfg.admin);if(t)ls.set(A.ADMIN_KEY,t);ls.del('yossi-access-bypass-off')}else{ls.del(A.ADMIN_KEY);ls.set('yossi-access-bypass-off','1')}};
+
+/* החלפת סיסמת ניהול */
+$('chg').onsubmit=async e=>{e.preventDefault();const a=$('new-pw').value,b=$('new-pw2').value,m=$('chg-msg');
+ if(a.length<8){msg(m,'לפחות 8 תווים.','err');return}if(a!==b){msg(m,'שתי הסיסמאות לא זהות.','err');return}
+ const {record,token}=await A.makeRecord(a);record.encSalt=A.rand(16);
+ aesKey=await aesFrom(a,record.encSalt);cfg.admin=record;adminPw=a;newAdmin={record,token};
+ for(const s of Object.values(state))s.orig={...s.orig,reseal:false};
+ if($('bypass').checked)ls.set(A.ADMIN_KEY,token);
+ $('new-pw').value=$('new-pw2').value='';setDirty(true);msg(m,'הסיסמה הוחלפה. עכשיו לחצי "שמירה ופרסום באתר".','ok')};
+})();
+</script></body></html>

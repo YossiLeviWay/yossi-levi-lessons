@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "lessons": {
+    "dilemmas": {
+      "mode": "password",
+      "lock": {
+        "salt": "EVSmrQUxJ+HWWxbG69hUGQ==",
+        "iter": 100000,
+        "check": "TP95ql9p27D1f7B4nIxdZ9+NmpKjhLxzGW/pi/Z+LiQ="
+      }
+    }
+  }
+}

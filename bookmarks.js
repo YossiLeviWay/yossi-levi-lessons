@@ -82,7 +82,7 @@ function lessonMode(){
 function homeMode(){
  const lib=document.getElementById('library');if(!lib||!window.LESSONS)return;
  const box=document.createElement('section');box.id='bookmarks';box.className='bm-home';box.setAttribute('aria-labelledby','bm-home-h');
- const tabs=document.getElementById('tabs');tabs.parentNode.insertBefore(box,tabs);
+ const tabs=document.getElementById('toolbar')||document.getElementById('tabs');tabs.parentNode.insertBefore(box,tabs);
  const meta=id=>window.LESSONS.find(l=>l.id===id);
  const open=new Set();
  function paint(){

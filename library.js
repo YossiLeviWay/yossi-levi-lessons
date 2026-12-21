@@ -2,7 +2,7 @@ const TABS=[
  {id:'assistants',label:'תומכות חינוך',intro:'שיעורים לקורס תומכות חינוך',sub:'מצגות לשיעור, פאנל מרצה ודפים מלווים להדפסה.',art:['inclusion','inner-motivation','independence-steps']},
  {id:'teachers',label:'עובדי הוראה',intro:'הרצאות לעובדי הוראה ולסטודנטים לניהול מערכות חינוך',sub:'הרצאות עם סיפורים אמיתיים, מחקרים ושאלות לדיון.',art:['bruegel','socrates','lange']}];
 /* תמונות מוקטנות (webp) לכרטיסים ולתמונת הפתיחה; במקום קובצי PNG של 2MB */
-const THUMB={inclusion:1,return:1,'behavior-learning':1,'independence-steps':1,'social-independence':1,'inner-motivation':1};
+const THUMB={inclusion:1,return:1,'behavior-learning':1,'independence-steps':1,'social-independence':1,'inner-motivation':1,'future-trails':1};
 const thumbOf=l=>THUMB[l.id]?'assets/thumbs/'+l.id+'.webp':l.cover;
 const list=document.getElementById('library'),tabbar=document.getElementById('tabs'),intro=document.querySelector('.intro'),sub=document.querySelector('.hero-sub'),art=document.getElementById('hero-art'),q=document.getElementById('q'),found=document.getElementById('found');
 let ACCESS={},ADMIN=false,CURRENT=TABS[0].id;

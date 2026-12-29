@@ -4,3 +4,5 @@
 @media print{nav,#notes,dialog{display:none!important}.slide{display:flex!important;break-after:page;min-height:0;max-width:none;padding:20mm 15mm}.takeaway>p{display:block}.takeaway summary{display:none}.slide header,.slide-body,.discussion,footer{break-inside:avoid}footer{font-size:10px}}
 
 .lecturer .slide-body>.flow li{min-width:0;flex:1 1 0;font-size:calc(20px*var(--text-scale));padding:14px 9px;overflow-wrap:anywhere}
+
+.sheet-link{display:flex;flex-wrap:wrap;gap:12px}.sheet-link a{background:#eac1ad;color:#29332e;text-decoration:none;border-radius:22px;padding:8px 20px;font-size:calc(20px*var(--text-scale))}
